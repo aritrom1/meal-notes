@@ -1,0 +1,14 @@
+{
+  "name": "Meal Notes",
+  "short_name": "Meal Notes",
+  "description": "A private meal diary with photo estimates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="A private meal tracker with Gemini-powered photo estimates." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Meal Notes</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Meal Notes home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span>meal<span class="brand-light">notes</span></span>
+        </a>
+        <div class="topbar-actions">
+          <span class="local-badge"><span></span>Private on this device</span>
+          <button class="install-button" id="install-button" type="button">Install app</button>
+          <button class="icon-button" id="settings-open" type="button" aria-label="Open settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="m19.3 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.5-2.6 1.1-.9a7.3 7.3 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.5 2.6-1.1.9a7.3 7.3 0 0 1 0 1.8Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label">YOUR FOOD JOURNAL</p>
+            <h1>A little more mindful,<br /><em>one meal at a time.</em></h1>
+            <p class="intro">A simple space to notice what you eat and how it makes you feel.</p>
+          </div>
+          <div class="date-card"><span class="date-icon">✳</span><div><small>TODAY</small><strong id="today-date"></strong></div></div>
+        </section>
+
+        <section class="summary-grid" aria-label="Today's nutrition totals">
+          <article class="summary-card calories-card">
+            <div class="summary-top"><span>Energy</span><span class="summary-icon">◒</span></div>
+            <strong class="summary-value"><span id="total-calories">0</span><small> kcal</small></strong>
+            <div class="progress-track"><span id="calorie-progress"></span></div>
+            <small class="summary-foot" id="calorie-goal-label">Set a daily goal in settings</small>
+          </article>
+          <article class="summary-card"><div class="summary-top"><span>Protein</span><span class="macro-dot protein-dot"></span></div><strong class="summary-value"><span id="total-protein">0</span><small> g</small></strong><small class="summary-foot">Today's total</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Carbs</span><span class="macro-dot carbs-dot"></span></div><strong class="summary-value"><span id="total-carbs">0</span><small> g</small></strong><small class="summary-foot">Today's total</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Fat</span><span class="macro-dot fat-dot"></span></div><strong class="summary-value"><span id="total-fat">0</span><small> g</small></strong><small class="summary-foot">Today's total</small></article>
+        </section>
+
+        <div class="content-grid">
+          <section class="scan-panel panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">THE EASY WAY</p><h2>Scan a meal</h2></div>
+              <span class="ai-tag"><span>✦</span> GEMINI AI</span>
+            </div>
+            <p class="section-copy">Take a photo or choose one from your device. We’ll estimate what’s on your plate.</p>
+
+            <input id="photo-input" type="file" accept="image/*" capture="environment" hidden />
+            <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose a meal photo">
+              <div class="photo-preview" id="photo-preview" hidden></div>
+              <div class="drop-content" id="drop-content">
+                <div class="plate-illustration" aria-hidden="true"><span>🥗</span><i>✦</i></div>
+                <strong>Drop your meal photo here</strong>
+                <span>or choose a photo from your device</span>
+                <button class="secondary-button" id="choose-photo" type="button">Choose photo <span>↗</span></button>
+              </div>
+              <button class="remove-photo" id="remove-photo" type="button" aria-label="Remove photo" hidden>×</button>
+            </div>
+            <label class="field-label" for="scan-note">Anything we should know? <span>Optional</span></label>
+            <input class="text-input" id="scan-note" type="text" placeholder="e.g. homemade dal, about one bowl; cooked with ghee" maxlength="240" />
+            <div class="scan-actions">
+              <label class="select-wrap"><span class="visually-hidden">Meal type</span><select id="meal-type"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option></select></label>
+              <button class="primary-button" id="scan-button" type="button"><span>✦</span> Estimate this meal</button>
+            </div>
+            <div class="inline-status" id="scan-status" role="status" aria-live="polite"></div>
+            <p class="fine-print">Estimates can be off, especially for portion size and hidden ingredients. Review before saving.</p>
+          </section>
+
+          <section class="diary-panel panel">
+            <div class="section-heading diary-heading">
+              <div><p class="eyebrow">YOUR DAY</p><h2>Food diary</h2></div>
+              <div class="diary-tools">
+                <button class="icon-button small" id="import-button" type="button" aria-label="Import diary backup" title="Import diary backup">⇧</button>
+                <button class="icon-button small" id="export-button" type="button" aria-label="Export diary" title="Export diary">⇩</button>
+                <button class="text-button" id="manual-open" type="button">＋ Add manually</button>
+              </div>
+            </div>
+            <div class="diary-list" id="diary-list"></div>
+            <div class="empty-state" id="empty-state">
+              <span class="empty-art" aria-hidden="true">☼</span>
+              <strong>Your day starts here</strong>
+              <p>Scan a meal or add one manually. Your diary stays in this browser.</p>
+            </div>
+            <div class="diary-bottom"><span id="meal-count">0 meals logged</span><button class="subtle-button" id="clear-day" type="button" hidden>Clear today's log</button></div>
+          </section>
+        </div>
+        <footer class="footer"><span>Made for your everyday, not perfection.</span><button class="footer-link" id="privacy-open" type="button">Privacy & data</button></footer>
+      </main>
+    </div>
+
+    <dialog id="review-dialog" class="modal review-modal">
+      <form method="dialog" class="modal-top"><div><p class="eyebrow">CHECK THE ESTIMATE</p><h2>Looks about right?</h2></div><button class="icon-button" aria-label="Close">×</button></form>
+      <p class="modal-intro">Edit foods and portions before adding this meal to your diary.</p>
+      <label class="field-label" for="review-meal-name">Meal name</label>
+      <input id="review-meal-name" class="text-input" maxlength="80" />
+      <div class="review-items" id="review-items"></div>
+      <button class="add-item-link" id="add-review-item" type="button">＋ Add a food item</button>
+      <div class="estimate-total"><span>Estimated total</span><strong><b id="review-calories">0</b> kcal</strong><div><span>Protein <b id="review-protein">0</b>g</span><span>Carbs <b id="review-carbs">0</b>g</span><span>Fat <b id="review-fat">0</b>g</span></div></div>
+      <div class="modal-actions"><button class="secondary-button" id="review-cancel" type="button">Cancel</button><button class="primary-button" id="save-scan" type="button">Add to diary</button></div>
+    </dialog>
+
+    <dialog id="manual-dialog" class="modal">
+      <form method="dialog" class="modal-top"><div><p class="eyebrow">QUICK ENTRY</p><h2>Add a meal</h2></div><button class="icon-button" aria-label="Close">×</button></form>
+      <div class="form-grid">
+        <label class="field-label span-two">Meal name<input id="manual-name" class="text-input" placeholder="e.g. Oats with banana" maxlength="100" /></label>
+        <label class="field-label">Meal type<select id="manual-type" class="text-input"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
+        <label class="field-label">Calories (kcal)<input id="manual-calories" class="text-input" type="number" min="0" step="1" value="0" /></label>
+        <label class="field-label">Protein (g)<input id="manual-protein" class="text-input" type="number" min="0" step="0.1" value="0" /></label>
+        <label class="field-label">Carbs (g)<input id="manual-carbs" class="text-input" type="number" min="0" step="0.1" value="0" /></label>
+        <label class="field-label">Fat (g)<input id="manual-fat" class="text-input" type="number" min="0" step="0.1" value="0" /></label>
+      </div>
+      <div class="modal-actions"><button class="secondary-button" id="manual-cancel" type="button">Cancel</button><button class="primary-button" id="manual-save" type="button">Add to diary</button></div>
+    </dialog>
+
+    <dialog id="settings-dialog" class="modal settings-modal">
+      <form method="dialog" class="modal-top"><div><p class="eyebrow">YOUR DEVICE</p><h2>Settings</h2></div><button class="icon-button" aria-label="Close">×</button></form>
+      <p class="modal-intro">Add your own Gemini API key to enable meal photo estimates. The key is saved only in this browser.</p>
+      <label class="field-label" for="api-key-input">Gemini API key</label>
+      <div class="key-row"><input class="text-input" id="api-key-input" type="password" autocomplete="off" placeholder="Paste your key" /><button class="secondary-button" id="key-visibility" type="button">Show</button></div>
+      <a class="help-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Get a free API key from Google AI Studio ↗</a>
+      <label class="field-label model-label" for="model-input">Gemini model <span>Default: gemini-3.5-flash-lite</span></label>
+      <input class="text-input" id="model-input" type="text" value="gemini-3.5-flash-lite" spellcheck="false" />
+      <label class="field-label goal-label" for="calorie-goal">Optional daily calorie goal</label>
+      <input class="text-input short-input" id="calorie-goal" type="number" min="0" step="50" placeholder="Not set" />
+      <div class="privacy-callout"><strong>Free tier means free quota, not unlimited service.</strong><span>Keep Google Cloud billing turned off for this project. When Google's free quota is reached, the scan will fail without upgrading.</span></div>
+      <div class="modal-actions"><button class="secondary-button" id="settings-cancel" type="button">Cancel</button><button class="primary-button" id="settings-save" type="button">Save settings</button></div>
+      <button class="danger-link" id="forget-key" type="button">Remove saved API key</button>
+    </dialog>
+
+    <dialog id="privacy-dialog" class="modal">
+      <form method="dialog" class="modal-top"><div><p class="eyebrow">A NOTE ON YOUR DATA</p><h2>Private by default</h2></div><button class="icon-button" aria-label="Close">×</button></form>
+      <div class="privacy-copy"><p><strong>Your diary and settings</strong> are saved in this browser on this device. They are not uploaded to a Meal Notes account because there is no account or app server.</p><p><strong>When you scan:</strong> the selected photo and optional note are sent to Google Gemini for analysis. Google's free API tier may use submitted content to improve Google products. Don't scan anything you wouldn't want to send to Google.</p><p><strong>To remove your data:</strong> delete individual meals, clear today's diary, remove your key in Settings, or clear this site's browser storage.</p></div>
+      <div class="modal-actions"><button class="primary-button" id="privacy-close" type="button">Got it</button></div>
+    </dialog>
+
+    <input type="file" id="import-input" accept="application/json,.json" hidden />
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
