@@ -53,19 +53,19 @@
             <div class="overview-grid">
               <article class="overview-total card">
                 <div class="card-kicker"><span>DAILY INTAKE</span><span class="leaf-mark">✳</span></div>
-                <div class="calorie-number"><strong id="total-calories">0</strong><span>kcal</span></div>
+                <div class="calorie-number"><strong id="total-calories">0</strong><span id="calorie-target-display" class="calorie-target-display" hidden>/ <b id="calorie-target">—</b> kcal</span></div>
                 <div class="goal-line"><span class="goal-track"><i id="calorie-progress"></i></span><span id="calorie-goal-label">No daily goal set</span></div>
                 <div class="macro-strip">
-                  <div><span class="macro-indicator protein"></span><small>Protein</small><strong><b id="total-protein">0</b><i>g</i></strong></div>
-                  <div><span class="macro-indicator carbs"></span><small>Carbs</small><strong><b id="total-carbs">0</b><i>g</i></strong></div>
-                  <div><span class="macro-indicator fat"></span><small>Fat</small><strong><b id="total-fat">0</b><i>g</i></strong></div>
+                  <div><span class="macro-indicator protein"></span><small>Protein</small><strong><b id="total-protein">0</b><small> / <b id="protein-target">—</b> g</small></strong></div>
+                  <div><span class="macro-indicator carbs"></span><small>Carbs</small><strong><b id="total-carbs">0</b><small> / <b id="carbs-target">—</b> g</small></strong></div>
+                  <div><span class="macro-indicator fat"></span><small>Fat</small><strong><b id="total-fat">0</b><small> / <b id="fat-target">—</b> g</small></strong></div>
                 </div>
               </article>
               <article class="overview-note card"><div class="note-sun">☼</div><p class="eyebrow">A GENTLE REMINDER</p><p>Consistency matters more than getting every number perfect.</p><span>Use estimates as a guide, not a grade.</span></article>
             </div>
             <div class="section-title-row"><div><p class="eyebrow">YOUR DAY, AT A GLANCE</p><h2>Meal overview</h2></div><span class="muted-caption" id="meal-count">0 meals logged</span></div>
             <div class="meal-overview-list" id="meal-overview-list"></div>
-            <div class="overview-footer"><div class="overview-actions"><button class="outline-button" id="open-calculator" type="button">Set up calorie targets <span>↗</span></button><button class="quiet-button" id="export-button" type="button">Export diary ↓</button><button class="quiet-button" id="import-button" type="button">Import backup ↑</button></div><span>Your log is stored in this browser.</span></div>
+            <div class="overview-footer"><div class="overview-actions"><button class="outline-button" id="open-calculator" type="button">Set calorie & macro targets <span>↗</span></button><button class="quiet-button" id="open-weight" type="button">Update weight ↗</button><button class="quiet-button" id="export-button" type="button">Export diary ↓</button><button class="quiet-button" id="import-button" type="button">Import backup ↑</button></div><span>Your targets and check-ins are saved on this device.</span></div>
           </section>
 
           <section class="view" id="calculator-view" data-view="calculator">
@@ -169,7 +169,7 @@
                 </div>
                 <div class="manual-divider"><span>OR SEARCH A FOOD</span></div>
                 <div class="food-search-wrap"><span class="search-symbol">⌕</span><input id="food-search" class="form-control search-control" type="search" autocomplete="off" placeholder="Search foods, e.g. banana, cooked rice, roti" /><button id="clear-food-search" type="button" aria-label="Clear search">×</button></div>
-                <p class="food-search-hint">Reference nutrition is per 100 g. Pick a match, enter your portion, and adjust the values if needed.</p>
+                <p class="food-search-hint">Reference nutrition is per 100 g. Home-style Indian dishes are recipe estimates; oil, ingredients, and portions change the values. Pick a match and edit it as needed.</p>
                 <div class="food-results" id="food-results"></div>
                 <div class="online-food-tools"><button class="secondary-button" id="usda-food-search" type="button">Search USDA food database</button><button class="secondary-button" id="online-food-search" type="button">Search packaged foods</button><span id="online-food-status" class="inline-status" role="status" aria-live="polite"></span></div>
                 <div class="food-results online-food-results" id="online-food-results"></div>

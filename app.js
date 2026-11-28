@@ -2,6 +2,7 @@ const STORE = {
   meals: 'mealnotes.meals.v1',
   key: 'mealnotes.geminiKey.v1',
   goal: 'mealnotes.calorieGoal.v1',
+  dailyTargets: 'mealnotes.dailyTargets.v1',
   model: 'mealnotes.model.v1',
   profile: 'mealnotes.profile.v1',
   weights: 'mealnotes.weights.v1'
@@ -17,25 +18,67 @@ const FOOD_LIBRARY = [
   { name: 'Apple, raw', kcal: 52, protein: .3, carbs: 13.8, fat: .2, portion: 180 },
   { name: 'Avocado, raw', kcal: 160, protein: 2, carbs: 8.5, fat: 14.7, portion: 70 },
   { name: 'Banana, raw', kcal: 89, protein: 1.1, carbs: 22.8, fat: .3, portion: 120 },
+  { name: 'Aloo gobi, home-style', kcal: 90, protein: 2.4, carbs: 12, fat: 3.6, portion: 180 },
+  { name: 'Aloo paratha, home-style', aliases: ['aloo parantha','potato paratha'], kcal: 240, protein: 5.5, carbs: 36, fat: 8, portion: 150 },
+  { name: 'Appam, plain', kcal: 150, protein: 3, carbs: 31, fat: 1.5, portion: 60 },
+  { name: 'Besan chilla', kcal: 190, protein: 8, carbs: 22, fat: 8, portion: 100 },
+  { name: 'Bhindi masala, home-style', kcal: 110, protein: 2.2, carbs: 11, fat: 6.5, portion: 160 },
   { name: 'Boiled egg', kcal: 155, protein: 12.6, carbs: 1.1, fat: 10.6, portion: 50 },
+  { name: 'Butter chicken, home-style', kcal: 180, protein: 14, carbs: 8, fat: 11, portion: 180 },
   { name: 'Chicken breast, cooked', kcal: 165, protein: 31, carbs: 0, fat: 3.6, portion: 120 },
-  { name: 'Chapati / roti', kcal: 297, protein: 9.8, carbs: 46, fat: 7.5, portion: 40 },
+  { name: 'Chicken biryani, home-style', kcal: 180, protein: 10, carbs: 23, fat: 5, portion: 250 },
+  { name: 'Chicken tikka', kcal: 165, protein: 25, carbs: 3, fat: 5, portion: 150 },
+  { name: 'Chapati / roti', aliases: ['chapati','phulka','fulka','roti'], kcal: 297, protein: 9.8, carbs: 46, fat: 7.5, portion: 40 },
+  { name: 'Chana masala / chole', aliases: ['chana','chole','chickpea curry'], kcal: 165, protein: 8.5, carbs: 24, fat: 4.2, portion: 180 },
+  { name: 'Chole bhature', kcal: 270, protein: 8, carbs: 36, fat: 11, portion: 250 },
   { name: 'Cooked basmati rice', kcal: 130, protein: 2.7, carbs: 28.2, fat: .3, portion: 150 },
   { name: 'Cooked brown rice', kcal: 123, protein: 2.7, carbs: 25.6, fat: 1, portion: 150 },
-  { name: 'Cooked lentils / dal', kcal: 116, protein: 9, carbs: 20, fat: .4, portion: 180 },
+  { name: 'Cooked lentils / dal', aliases: ['dal','daal','lentils'], kcal: 116, protein: 9, carbs: 20, fat: .4, portion: 180 },
+  { name: 'Curd / dahi, plain', aliases: ['curd','dahi','plain yogurt'], kcal: 61, protein: 3.5, carbs: 4.7, fat: 3.3, portion: 150 },
   { name: 'Cucumber, raw', kcal: 15, protein: .7, carbs: 3.6, fat: .1, portion: 100 },
-  { name: 'Dosa, plain', kcal: 168, protein: 4, carbs: 28, fat: 4, portion: 100 },
+  { name: 'Dal makhani, home-style', kcal: 170, protein: 7, carbs: 16, fat: 9, portion: 180 },
+  { name: 'Dhokla', kcal: 160, protein: 6, carbs: 25, fat: 3, portion: 100 },
+  { name: 'Dosa, plain', aliases: ['dosai','dosha'], kcal: 168, protein: 4, carbs: 28, fat: 4, portion: 100 },
+  { name: 'Idli sambar', kcal: 95, protein: 4, carbs: 18, fat: 1, portion: 200 },
   { name: 'Greek yogurt, plain', kcal: 73, protein: 10, carbs: 3.9, fat: 1.9, portion: 170 },
-  { name: 'Idli', kcal: 58, protein: 2, carbs: 12, fat: .4, portion: 40 },
+  { name: 'Gulab jamun', kcal: 330, protein: 5, carbs: 52, fat: 12, portion: 50 },
+  { name: 'Idli', aliases: ['idly','iddly'], kcal: 58, protein: 2, carbs: 12, fat: .4, portion: 40 },
+  { name: 'Jeera rice', kcal: 145, protein: 3, carbs: 27, fat: 3, portion: 180 },
+  { name: 'Kadai paneer, home-style', kcal: 190, protein: 10, carbs: 8, fat: 13, portion: 180 },
+  { name: 'Kheer, rice pudding', kcal: 145, protein: 4, carbs: 22, fat: 5, portion: 150 },
+  { name: 'Khichdi, rice and dal', kcal: 120, protein: 4, carbs: 21, fat: 2.5, portion: 220 },
+  { name: 'Lemon rice', kcal: 170, protein: 3, carbs: 29, fat: 5, portion: 180 },
+  { name: 'Masala dosa', kcal: 190, protein: 4.5, carbs: 30, fat: 6, portion: 180 },
+  { name: 'Medu vada', kcal: 250, protein: 7, carbs: 30, fat: 11, portion: 60 },
+  { name: 'Methi thepla', kcal: 270, protein: 7, carbs: 42, fat: 8, portion: 50 },
+  { name: 'Mixed vegetable curry, home-style', kcal: 110, protein: 2.5, carbs: 11, fat: 6, portion: 180 },
+  { name: 'Mutter paneer, home-style', kcal: 155, protein: 8, carbs: 10, fat: 9, portion: 180 },
+  { name: 'Naan, plain', kcal: 290, protein: 8.5, carbs: 48, fat: 6.5, portion: 90 },
   { name: 'Milk, 2%', kcal: 50, protein: 3.3, carbs: 4.8, fat: 2, portion: 200 },
   { name: 'Oats, dry', kcal: 389, protein: 16.9, carbs: 66.3, fat: 6.9, portion: 40 },
   { name: 'Orange, raw', kcal: 47, protein: .9, carbs: 11.8, fat: .1, portion: 130 },
+  { name: 'Palak paneer, home-style', kcal: 160, protein: 9, carbs: 7, fat: 11, portion: 180 },
+  { name: 'Paneer bhurji, home-style', kcal: 180, protein: 12, carbs: 6, fat: 12, portion: 160 },
   { name: 'Paneer', kcal: 265, protein: 18.3, carbs: 1.2, fat: 20.8, portion: 80 },
   { name: 'Peanut butter', kcal: 588, protein: 25, carbs: 20, fat: 50, portion: 16 },
+  { name: 'Pav bhaji', kcal: 135, protein: 3, carbs: 21, fat: 4, portion: 250 },
+  { name: 'Poha / pohe, cooked', aliases: ['poha','pohe','aval','flattened rice'], kcal: 160, protein: 3.5, carbs: 27, fat: 4, portion: 180 },
+  { name: 'Pongal, ven pongal', kcal: 150, protein: 4, carbs: 23, fat: 5, portion: 220 },
+  { name: 'Puri, fried', kcal: 300, protein: 6, carbs: 45, fat: 10, portion: 35 },
+  { name: 'Rajma masala', aliases: ['rajma','kidney bean curry'], kcal: 140, protein: 7.5, carbs: 23, fat: 2, portion: 180 },
+  { name: 'Rasam', kcal: 35, protein: 1.5, carbs: 5, fat: 1, portion: 180 },
   { name: 'Potato, boiled', kcal: 87, protein: 1.9, carbs: 20.1, fat: .1, portion: 150 },
+  { name: 'Sambar', aliases: ['sambhar'], kcal: 60, protein: 3.2, carbs: 8, fat: 1.5, portion: 180 },
+  { name: 'Samosa, potato, fried', kcal: 260, protein: 5, carbs: 31, fat: 13, portion: 90 },
   { name: 'Salmon, cooked', kcal: 206, protein: 22.1, carbs: 0, fat: 12.4, portion: 120 },
   { name: 'Spinach, cooked', kcal: 23, protein: 3, carbs: 3.8, fat: .3, portion: 100 },
+  { name: 'Tandoori roti', kcal: 270, protein: 8, carbs: 50, fat: 3, portion: 50 },
   { name: 'Tofu, firm', kcal: 144, protein: 17.3, carbs: 2.8, fat: 8.7, portion: 100 },
+  { name: 'Upma, vegetable', aliases: ['uppittu'], kcal: 140, protein: 4, carbs: 22, fat: 4, portion: 200 },
+  { name: 'Uttapam, plain', kcal: 160, protein: 4.5, carbs: 29, fat: 3, portion: 150 },
+  { name: 'Vada pav', kcal: 300, protein: 7, carbs: 42, fat: 12, portion: 170 },
+  { name: 'Vegetable biryani, home-style', kcal: 150, protein: 3.5, carbs: 26, fat: 3.5, portion: 250 },
+  { name: 'Vegetable pulao', kcal: 150, protein: 3.5, carbs: 27, fat: 4, portion: 220 },
   { name: 'White bread', kcal: 266, protein: 8.9, carbs: 49, fat: 3.2, portion: 30 },
   { name: 'Whole wheat bread', kcal: 247, protein: 13, carbs: 41, fat: 4.2, portion: 32 }
 ];
@@ -95,9 +138,16 @@ function renderOverview() {
   byId('total-protein').textContent = round(totals.protein).toLocaleString();
   byId('total-carbs').textContent = round(totals.carbs).toLocaleString();
   byId('total-fat').textContent = round(totals.fat).toLocaleString();
-  const goal = num(localStorage.getItem(STORE.goal));
-  byId('calorie-goal-label').textContent = goal ? `${round(totals.calories).toLocaleString()} of ${round(goal).toLocaleString()} kcal` : 'No daily goal set';
+  const dailyTargets=readJson(STORE.dailyTargets,{});
+  const goal = num(localStorage.getItem(STORE.goal))||num(dailyTargets.calories);
+  byId('calorie-target-display').hidden=!goal;
+  byId('calorie-target').textContent=goal?round(goal).toLocaleString():'—';
+  byId('calorie-goal-label').textContent = goal ? `${Math.min(100,Math.round(totals.calories/goal*100))}% of calorie target` : 'Set calorie & macro targets in calculator';
   byId('calorie-progress').style.width = goal ? `${Math.min(100,totals.calories/goal*100)}%` : '0%';
+  byId('protein-target').textContent=num(dailyTargets.protein)?round(dailyTargets.protein).toLocaleString():'—';
+  byId('carbs-target').textContent=num(dailyTargets.carbs)?round(dailyTargets.carbs).toLocaleString():'—';
+  byId('fat-target').textContent=num(dailyTargets.fat)?round(dailyTargets.fat).toLocaleString():'—';
+  byId('open-calculator').innerHTML=`${dailyTargets.plan?'Update':'Set'} calorie & macro targets <span>↗</span>`;
   byId('meal-count').textContent = `${allToday.length} ${allToday.length===1?'entry':'entries'} logged`;
   byId('meal-overview-list').innerHTML = Object.keys(MEAL_META).map(type => {
     const entries = mealEntries(type); const mealTotals = totalsFor(entries);
@@ -194,7 +244,7 @@ function makeWeightChart(points) {
 // Food search uses editable reference values per 100 g; custom foods can use a label's serving values.
 function renderFoodResults(query='') {
   const normalized=query.trim().toLowerCase();
-  const matches=FOOD_LIBRARY.filter(food=>food.name.toLowerCase().includes(normalized)).slice(0,8);
+  const matches=FOOD_LIBRARY.filter(food=>food.name.toLowerCase().includes(normalized)||(food.aliases||[]).some(alias=>alias.toLowerCase().includes(normalized))).slice(0,8);
   const results=byId('food-results');
   results.innerHTML=matches.length?matches.map((food,index)=>`<button class="food-option" type="button" data-food-index="${FOOD_LIBRARY.indexOf(food)}"><span>${escapeHTML(food.name)}</span><span>${food.kcal} kcal / 100g</span></button>`).join(''):`<div class="food-empty">No match in the quick list. Add the values from your label below.</div>`;
 }
@@ -332,8 +382,10 @@ async function scanNutritionLabel(file) {
 
 function renderCalculator() {
   const profile=readJson(STORE.profile,{});
+  const latestWeight=weights.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
   if(profile.age) byId('calc-age').value=profile.age;
-  if(profile.weight) byId('calc-weight').value=profile.weight;
+  if(latestWeight?.weight) { profile.weight=Number(latestWeight.weight);byId('calc-weight').value=profile.weight;localStorage.setItem(STORE.profile,JSON.stringify(profile)); }
+  else if(profile.weight) byId('calc-weight').value=profile.weight;
   if(profile.height) byId('calc-height').value=profile.height;
   if(profile.sex) byId('calc-sex').value=profile.sex;
   if(profile.activity) byId('calc-activity').value=String(profile.activity);
@@ -367,17 +419,30 @@ function calculateTargets(showToast=true) {
     {name:'Lean bulk',delta:.05,label:'+5% calories'},
     {name:'Bulk',delta:.10,label:'+10% calories'}
   ];
-  byId('target-grid').innerHTML=plans.map(plan=>{
+  const calculatedPlans=plans.map(plan=>{
     const kcal=Math.round(maintenance*(1+plan.delta));
     const protein=Math.round(weight*proteinPerKg);
     const fat=Math.round(weight*fatPerKg);
     const carbs=Math.max(0,Math.round((kcal-(protein*4)-(fat*9))/4));
-    return `<article class="target-card ${plan.className||''}"><div class="target-card-header"><span>${plan.name}</span><span>${plan.label}</span></div><div class="target-calories">${kcal.toLocaleString()}<small>kcal / day</small></div><div class="target-macros"><span>Protein<b>${protein} g</b></span><span>Carbs<b>${carbs} g</b></span><span>Fat<b>${fat} g</b></span></div><button class="quiet-button use-target" type="button" data-use-goal="${kcal}">Use as daily goal ↗</button></article>`;
+    return {...plan,kcal,protein,carbs,fat};
+  });
+  const savedTargets=readJson(STORE.dailyTargets,null);
+  const previousGoal=num(localStorage.getItem(STORE.goal));
+  const activePlan=calculatedPlans.find(plan=>plan.name===savedTargets?.plan)||(!savedTargets&&previousGoal?calculatedPlans.find(plan=>plan.kcal===previousGoal):null);
+  if(activePlan){
+    const updated={plan:activePlan.name,calories:activePlan.kcal,protein:activePlan.protein,carbs:activePlan.carbs,fat:activePlan.fat};
+    localStorage.setItem(STORE.dailyTargets,JSON.stringify(updated));localStorage.setItem(STORE.goal,String(activePlan.kcal));
+  }
+  byId('target-grid').innerHTML=calculatedPlans.map(plan=>{
+    const active=plan.name===(readJson(STORE.dailyTargets,{})||{}).plan;
+    return `<article class="target-card ${plan.className||''} ${active?'selected-target':''}"><div class="target-card-header"><span>${plan.name}</span><span>${active?'Saved for Today':plan.label}</span></div><div class="target-calories">${plan.kcal.toLocaleString()}<small>kcal / day</small></div><div class="target-macros"><span>Protein<b>${plan.protein} g</b></span><span>Carbs<b>${plan.carbs} g</b></span><span>Fat<b>${plan.fat} g</b></span></div><button class="quiet-button use-target" type="button" data-plan="${escapeHTML(plan.name)}" data-calories="${plan.kcal}" data-protein="${plan.protein}" data-carbs="${plan.carbs}" data-fat="${plan.fat}">${active?'Update Today’s targets':'Use these targets for Today'} ↗</button></article>`;
   }).join('');
-  byId('target-grid').querySelectorAll('[data-use-goal]').forEach(button=>button.addEventListener('click',()=>{
-    localStorage.setItem(STORE.goal,button.dataset.useGoal);renderOverview();toast(`${button.dataset.useGoal} kcal saved as your daily tracking goal.`);
+  byId('target-grid').querySelectorAll('[data-plan]').forEach(button=>button.addEventListener('click',()=>{
+    const target={plan:button.dataset.plan,calories:num(button.dataset.calories),protein:num(button.dataset.protein),carbs:num(button.dataset.carbs),fat:num(button.dataset.fat)};
+    localStorage.setItem(STORE.dailyTargets,JSON.stringify(target));localStorage.setItem(STORE.goal,String(target.calories));renderOverview();calculateTargets(false);toast(`${target.plan} calorie and macro targets saved for Today.`);
   }));
   localStorage.setItem(STORE.profile,JSON.stringify({age,weight,height,sex,activity:factor,protein:proteinPerKg,fat:fatPerKg}));
+  renderOverview();
   if(showToast) toast('Your calorie and macro estimates are ready.');
   return true;
 }
@@ -494,6 +559,10 @@ function exportDiary() {
 // Navigation and daily overview.
 document.querySelectorAll('.nav-tab').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.tab)));
 byId('open-calculator').addEventListener('click',()=>setTab('calculator'));
+byId('open-weight').addEventListener('click',()=>{
+  byId('weight-date').value=todayKey();byId('weight-value').dataset.edited='';setTab('progress');
+  byId('weight-form').scrollIntoView({behavior:'smooth',block:'center'});byId('weight-value').focus({preventScroll:true});
+});
 byId('meal-overview-list').addEventListener('click',event=>{const button=event.target.closest('[data-open-meal]');if(button)setTab(button.dataset.openMeal);});
 byId('entry-meal-label').textContent='BREAKFAST';
 document.querySelectorAll('.entry-tab').forEach(button=>button.addEventListener('click',()=>{
@@ -552,7 +621,14 @@ byId('weight-form').addEventListener('submit',event=>{
   const existing=weights.findIndex(item=>item.date===date);
   const record={id:existing>=0?weights[existing].id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),date,weight,note,createdAt:existing>=0?weights[existing].createdAt:Date.now()};
   if(existing>=0)weights[existing]=record;else weights.push(record);
-  localStorage.setItem(STORE.weights,JSON.stringify(weights));byId('weight-value').dataset.edited='';renderProgress();toast('Weight check-in saved on this device.');
+  localStorage.setItem(STORE.weights,JSON.stringify(weights));
+  const latestWeight=weights.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+  const profile=readJson(STORE.profile,{});
+  if(latestWeight&&profile.age&&profile.height){
+    profile.weight=Number(latestWeight.weight);localStorage.setItem(STORE.profile,JSON.stringify(profile));byId('calc-weight').value=profile.weight;
+    calculateTargets(false);
+  }
+  byId('weight-value').dataset.edited='';renderProgress();renderOverview();toast('Weight check-in saved. Calculator targets use your latest check-in.');
 });
 byId('weight-history').addEventListener('click',event=>{const button=event.target.closest('[data-delete-weight]');if(!button)return;weights=weights.filter(item=>item.id!==button.dataset.deleteWeight);localStorage.setItem(STORE.weights,JSON.stringify(weights));renderProgress();toast('Weight check-in deleted.');});
 
