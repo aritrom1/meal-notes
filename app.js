@@ -2,6 +2,7 @@ const STORE = {
   meals: 'mealnotes.meals.v1',
   key: 'mealnotes.geminiKey.v1',
   goal: 'mealnotes.calorieGoal.v1',
+  dailyTargets: 'mealnotes.dailyTargets.v1',
   model: 'mealnotes.model.v1',
   profile: 'mealnotes.profile.v1',
   weights: 'mealnotes.weights.v1'
@@ -95,9 +96,16 @@ function renderOverview() {
   byId('total-protein').textContent = round(totals.protein).toLocaleString();
   byId('total-carbs').textContent = round(totals.carbs).toLocaleString();
   byId('total-fat').textContent = round(totals.fat).toLocaleString();
-  const goal = num(localStorage.getItem(STORE.goal));
-  byId('calorie-goal-label').textContent = goal ? `${round(totals.calories).toLocaleString()} of ${round(goal).toLocaleString()} kcal` : 'No daily goal set';
+  const dailyTargets=readJson(STORE.dailyTargets,{});
+  const goal = num(localStorage.getItem(STORE.goal))||num(dailyTargets.calories);
+  byId('calorie-target-display').hidden=!goal;
+  byId('calorie-target').textContent=goal?round(goal).toLocaleString():'—';
+  byId('calorie-goal-label').textContent = goal ? `${Math.min(100,Math.round(totals.calories/goal*100))}% of calorie target` : 'Set calorie & macro targets in calculator';
   byId('calorie-progress').style.width = goal ? `${Math.min(100,totals.calories/goal*100)}%` : '0%';
+  byId('protein-target').textContent=num(dailyTargets.protein)?round(dailyTargets.protein).toLocaleString():'—';
+  byId('carbs-target').textContent=num(dailyTargets.carbs)?round(dailyTargets.carbs).toLocaleString():'—';
+  byId('fat-target').textContent=num(dailyTargets.fat)?round(dailyTargets.fat).toLocaleString():'—';
+  byId('open-calculator').innerHTML=`${dailyTargets.plan?'Update':'Set'} calorie & macro targets <span>↗</span>`;
   byId('meal-count').textContent = `${allToday.length} ${allToday.length===1?'entry':'entries'} logged`;
   byId('meal-overview-list').innerHTML = Object.keys(MEAL_META).map(type => {
     const entries = mealEntries(type); const mealTotals = totalsFor(entries);
@@ -332,8 +340,10 @@ async function scanNutritionLabel(file) {
 
 function renderCalculator() {
   const profile=readJson(STORE.profile,{});
+  const latestWeight=weights.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
   if(profile.age) byId('calc-age').value=profile.age;
-  if(profile.weight) byId('calc-weight').value=profile.weight;
+  if(latestWeight?.weight) { profile.weight=Number(latestWeight.weight);byId('calc-weight').value=profile.weight;localStorage.setItem(STORE.profile,JSON.stringify(profile)); }
+  else if(profile.weight) byId('calc-weight').value=profile.weight;
   if(profile.height) byId('calc-height').value=profile.height;
   if(profile.sex) byId('calc-sex').value=profile.sex;
   if(profile.activity) byId('calc-activity').value=String(profile.activity);
@@ -367,17 +377,30 @@ function calculateTargets(showToast=true) {
     {name:'Lean bulk',delta:.05,label:'+5% calories'},
     {name:'Bulk',delta:.10,label:'+10% calories'}
   ];
-  byId('target-grid').innerHTML=plans.map(plan=>{
+  const calculatedPlans=plans.map(plan=>{
     const kcal=Math.round(maintenance*(1+plan.delta));
     const protein=Math.round(weight*proteinPerKg);
     const fat=Math.round(weight*fatPerKg);
     const carbs=Math.max(0,Math.round((kcal-(protein*4)-(fat*9))/4));
-    return `<article class="target-card ${plan.className||''}"><div class="target-card-header"><span>${plan.name}</span><span>${plan.label}</span></div><div class="target-calories">${kcal.toLocaleString()}<small>kcal / day</small></div><div class="target-macros"><span>Protein<b>${protein} g</b></span><span>Carbs<b>${carbs} g</b></span><span>Fat<b>${fat} g</b></span></div><button class="quiet-button use-target" type="button" data-use-goal="${kcal}">Use as daily goal ↗</button></article>`;
+    return {...plan,kcal,protein,carbs,fat};
+  });
+  const savedTargets=readJson(STORE.dailyTargets,null);
+  const previousGoal=num(localStorage.getItem(STORE.goal));
+  const activePlan=calculatedPlans.find(plan=>plan.name===savedTargets?.plan)||(!savedTargets&&previousGoal?calculatedPlans.find(plan=>plan.kcal===previousGoal):null);
+  if(activePlan){
+    const updated={plan:activePlan.name,calories:activePlan.kcal,protein:activePlan.protein,carbs:activePlan.carbs,fat:activePlan.fat};
+    localStorage.setItem(STORE.dailyTargets,JSON.stringify(updated));localStorage.setItem(STORE.goal,String(activePlan.kcal));
+  }
+  byId('target-grid').innerHTML=calculatedPlans.map(plan=>{
+    const active=plan.name===(readJson(STORE.dailyTargets,{})||{}).plan;
+    return `<article class="target-card ${plan.className||''} ${active?'selected-target':''}"><div class="target-card-header"><span>${plan.name}</span><span>${active?'Saved for Today':plan.label}</span></div><div class="target-calories">${plan.kcal.toLocaleString()}<small>kcal / day</small></div><div class="target-macros"><span>Protein<b>${plan.protein} g</b></span><span>Carbs<b>${plan.carbs} g</b></span><span>Fat<b>${plan.fat} g</b></span></div><button class="quiet-button use-target" type="button" data-plan="${escapeHTML(plan.name)}" data-calories="${plan.kcal}" data-protein="${plan.protein}" data-carbs="${plan.carbs}" data-fat="${plan.fat}">${active?'Update Today’s targets':'Use these targets for Today'} ↗</button></article>`;
   }).join('');
-  byId('target-grid').querySelectorAll('[data-use-goal]').forEach(button=>button.addEventListener('click',()=>{
-    localStorage.setItem(STORE.goal,button.dataset.useGoal);renderOverview();toast(`${button.dataset.useGoal} kcal saved as your daily tracking goal.`);
+  byId('target-grid').querySelectorAll('[data-plan]').forEach(button=>button.addEventListener('click',()=>{
+    const target={plan:button.dataset.plan,calories:num(button.dataset.calories),protein:num(button.dataset.protein),carbs:num(button.dataset.carbs),fat:num(button.dataset.fat)};
+    localStorage.setItem(STORE.dailyTargets,JSON.stringify(target));localStorage.setItem(STORE.goal,String(target.calories));renderOverview();calculateTargets(false);toast(`${target.plan} calorie and macro targets saved for Today.`);
   }));
   localStorage.setItem(STORE.profile,JSON.stringify({age,weight,height,sex,activity:factor,protein:proteinPerKg,fat:fatPerKg}));
+  renderOverview();
   if(showToast) toast('Your calorie and macro estimates are ready.');
   return true;
 }
@@ -494,6 +517,10 @@ function exportDiary() {
 // Navigation and daily overview.
 document.querySelectorAll('.nav-tab').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.tab)));
 byId('open-calculator').addEventListener('click',()=>setTab('calculator'));
+byId('open-weight').addEventListener('click',()=>{
+  byId('weight-date').value=todayKey();byId('weight-value').dataset.edited='';setTab('progress');
+  byId('weight-form').scrollIntoView({behavior:'smooth',block:'center'});byId('weight-value').focus({preventScroll:true});
+});
 byId('meal-overview-list').addEventListener('click',event=>{const button=event.target.closest('[data-open-meal]');if(button)setTab(button.dataset.openMeal);});
 byId('entry-meal-label').textContent='BREAKFAST';
 document.querySelectorAll('.entry-tab').forEach(button=>button.addEventListener('click',()=>{
@@ -552,7 +579,14 @@ byId('weight-form').addEventListener('submit',event=>{
   const existing=weights.findIndex(item=>item.date===date);
   const record={id:existing>=0?weights[existing].id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),date,weight,note,createdAt:existing>=0?weights[existing].createdAt:Date.now()};
   if(existing>=0)weights[existing]=record;else weights.push(record);
-  localStorage.setItem(STORE.weights,JSON.stringify(weights));byId('weight-value').dataset.edited='';renderProgress();toast('Weight check-in saved on this device.');
+  localStorage.setItem(STORE.weights,JSON.stringify(weights));
+  const latestWeight=weights.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+  const profile=readJson(STORE.profile,{});
+  if(latestWeight&&profile.age&&profile.height){
+    profile.weight=Number(latestWeight.weight);localStorage.setItem(STORE.profile,JSON.stringify(profile));byId('calc-weight').value=profile.weight;
+    calculateTargets(false);
+  }
+  byId('weight-value').dataset.edited='';renderProgress();renderOverview();toast('Weight check-in saved. Calculator targets use your latest check-in.');
 });
 byId('weight-history').addEventListener('click',event=>{const button=event.target.closest('[data-delete-weight]');if(!button)return;weights=weights.filter(item=>item.id!==button.dataset.deleteWeight);localStorage.setItem(STORE.weights,JSON.stringify(weights));renderProgress();toast('Weight check-in deleted.');});
 
