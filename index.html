@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f5ef" />
-    <meta name="description" content="A private meal tracker with Gemini-powered photo estimates." />
+    <meta name="theme-color" content="#f7f7f3" />
+    <meta name="description" content="A personal meal journal and calorie calculator." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -17,134 +17,223 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#top" aria-label="Meal Notes home">
+        <a class="brand" href="#today" aria-label="Meal Notes home">
           <span class="brand-mark" aria-hidden="true">m</span>
           <span>meal<span class="brand-light">notes</span></span>
         </a>
-        <div class="topbar-actions">
-          <span class="local-badge"><span></span>Private on this device</span>
+        <div class="topbar-right">
+          <span class="privacy-pill"><span></span>Saved on this device</span>
           <button class="install-button" id="install-button" type="button">Install app</button>
-          <button class="icon-button" id="settings-open" type="button" aria-label="Open settings" title="Settings">
+          <button class="icon-button" id="settings-open" type="button" aria-label="Settings" title="Settings">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="m19.3 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.5-2.6 1.1-.9a7.3 7.3 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.5 2.6-1.1.9a7.3 7.3 0 0 1 0 1.8Z"/></svg>
           </button>
         </div>
       </header>
 
-      <main id="top">
-        <section class="welcome-row">
-          <div>
-            <p class="eyebrow" id="today-label">YOUR FOOD JOURNAL</p>
-            <h1>A little more mindful,<br /><em>one meal at a time.</em></h1>
-            <p class="intro">A simple space to notice what you eat and how it makes you feel.</p>
-          </div>
-          <div class="date-card"><span class="date-icon">✳</span><div><small>TODAY</small><strong id="today-date"></strong></div></div>
-        </section>
+      <div class="workspace">
+        <nav class="tab-nav" aria-label="Meal tracker tabs">
+          <p class="nav-label">YOUR SPACE</p>
+          <button class="nav-tab active" type="button" data-tab="today"><span class="nav-icon">⌂</span><span>Today</span></button>
+          <button class="nav-tab" type="button" data-tab="calculator"><span class="nav-icon">◉</span><span>Calorie calculator</span></button>
+          <button class="nav-tab" type="button" data-tab="progress"><span class="nav-icon">↗</span><span>Progress</span></button>
+          <p class="nav-label meals-label">MEALS</p>
+          <button class="nav-tab meal-tab" type="button" data-tab="Breakfast"><span class="meal-nav-icon breakfast-color">☼</span><span>Breakfast</span><span class="nav-count" data-count="Breakfast">0</span></button>
+          <button class="nav-tab meal-tab" type="button" data-tab="Lunch"><span class="meal-nav-icon lunch-color">◌</span><span>Lunch</span><span class="nav-count" data-count="Lunch">0</span></button>
+          <button class="nav-tab meal-tab" type="button" data-tab="Snack"><span class="meal-nav-icon snack-color">✳</span><span>Snacks</span><span class="nav-count" data-count="Snack">0</span></button>
+          <button class="nav-tab meal-tab" type="button" data-tab="Dinner"><span class="meal-nav-icon dinner-color">☾</span><span>Dinner</span><span class="nav-count" data-count="Dinner">0</span></button>
+          <div class="nav-bottom"><span class="nav-leaf">✳</span><span>Small steps<br />add up.</span></div>
+        </nav>
 
-        <section class="summary-grid" aria-label="Today's nutrition totals">
-          <article class="summary-card calories-card">
-            <div class="summary-top"><span>Energy</span><span class="summary-icon">◒</span></div>
-            <strong class="summary-value"><span id="total-calories">0</span><small> kcal</small></strong>
-            <div class="progress-track"><span id="calorie-progress"></span></div>
-            <small class="summary-foot" id="calorie-goal-label">Set a daily goal in settings</small>
-          </article>
-          <article class="summary-card"><div class="summary-top"><span>Protein</span><span class="macro-dot protein-dot"></span></div><strong class="summary-value"><span id="total-protein">0</span><small> g</small></strong><small class="summary-foot">Today's total</small></article>
-          <article class="summary-card"><div class="summary-top"><span>Carbs</span><span class="macro-dot carbs-dot"></span></div><strong class="summary-value"><span id="total-carbs">0</span><small> g</small></strong><small class="summary-foot">Today's total</small></article>
-          <article class="summary-card"><div class="summary-top"><span>Fat</span><span class="macro-dot fat-dot"></span></div><strong class="summary-value"><span id="total-fat">0</span><small> g</small></strong><small class="summary-foot">Today's total</small></article>
-        </section>
-
-        <div class="content-grid">
-          <section class="scan-panel panel">
-            <div class="section-heading">
-              <div><p class="eyebrow">THE EASY WAY</p><h2>Scan a meal</h2></div>
-              <span class="ai-tag"><span>✦</span> GEMINI AI</span>
+        <main class="main-content">
+          <section class="view active" id="today-view" data-view="today">
+            <div class="page-heading overview-heading">
+              <div><p class="eyebrow" id="today-label">YOUR JOURNAL</p><h1>A fresh start, <em>every day.</em></h1><p class="page-subtitle">A kind, simple look at how you’re nourishing yourself.</p></div>
+              <div class="date-chip"><span>✳</span><div><small>TODAY</small><strong id="today-date"></strong></div></div>
             </div>
-            <p class="section-copy">Take a photo or choose one from your device. We’ll estimate what’s on your plate.</p>
-
-            <input id="photo-input" type="file" accept="image/*" capture="environment" hidden />
-            <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose a meal photo">
-              <div class="photo-preview" id="photo-preview" hidden></div>
-              <div class="drop-content" id="drop-content">
-                <div class="plate-illustration" aria-hidden="true"><span>🥗</span><i>✦</i></div>
-                <strong>Drop your meal photo here</strong>
-                <span>or choose a photo from your device</span>
-                <button class="secondary-button" id="choose-photo" type="button">Choose photo <span>↗</span></button>
-              </div>
-              <button class="remove-photo" id="remove-photo" type="button" aria-label="Remove photo" hidden>×</button>
+            <div class="overview-grid">
+              <article class="overview-total card">
+                <div class="card-kicker"><span>DAILY INTAKE</span><span class="leaf-mark">✳</span></div>
+                <div class="calorie-number"><strong id="total-calories">0</strong><span>kcal</span></div>
+                <div class="goal-line"><span class="goal-track"><i id="calorie-progress"></i></span><span id="calorie-goal-label">No daily goal set</span></div>
+                <div class="macro-strip">
+                  <div><span class="macro-indicator protein"></span><small>Protein</small><strong><b id="total-protein">0</b><i>g</i></strong></div>
+                  <div><span class="macro-indicator carbs"></span><small>Carbs</small><strong><b id="total-carbs">0</b><i>g</i></strong></div>
+                  <div><span class="macro-indicator fat"></span><small>Fat</small><strong><b id="total-fat">0</b><i>g</i></strong></div>
+                </div>
+              </article>
+              <article class="overview-note card"><div class="note-sun">☼</div><p class="eyebrow">A GENTLE REMINDER</p><p>Consistency matters more than getting every number perfect.</p><span>Use estimates as a guide, not a grade.</span></article>
             </div>
-            <label class="field-label" for="scan-note">Anything we should know? <span>Optional</span></label>
-            <input class="text-input" id="scan-note" type="text" placeholder="e.g. homemade dal, about one bowl; cooked with ghee" maxlength="240" />
-            <div class="scan-actions">
-              <label class="select-wrap"><span class="visually-hidden">Meal type</span><select id="meal-type"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option></select></label>
-              <button class="primary-button" id="scan-button" type="button"><span>✦</span> Estimate this meal</button>
-            </div>
-            <div class="inline-status" id="scan-status" role="status" aria-live="polite"></div>
-            <p class="fine-print">Estimates can be off, especially for portion size and hidden ingredients. Review before saving.</p>
+            <div class="section-title-row"><div><p class="eyebrow">YOUR DAY, AT A GLANCE</p><h2>Meal overview</h2></div><span class="muted-caption" id="meal-count">0 meals logged</span></div>
+            <div class="meal-overview-list" id="meal-overview-list"></div>
+            <div class="overview-footer"><div class="overview-actions"><button class="outline-button" id="open-calculator" type="button">Set up calorie targets <span>↗</span></button><button class="quiet-button" id="export-button" type="button">Export diary ↓</button><button class="quiet-button" id="import-button" type="button">Import backup ↑</button></div><span>Your log is stored in this browser.</span></div>
           </section>
 
-          <section class="diary-panel panel">
-            <div class="section-heading diary-heading">
-              <div><p class="eyebrow">YOUR DAY</p><h2>Food diary</h2></div>
-              <div class="diary-tools">
-                <button class="icon-button small" id="import-button" type="button" aria-label="Import diary backup" title="Import diary backup">⇧</button>
-                <button class="icon-button small" id="export-button" type="button" aria-label="Export diary" title="Export diary">⇩</button>
-                <button class="text-button" id="manual-open" type="button">＋ Add manually</button>
+          <section class="view" id="calculator-view" data-view="calculator">
+            <div class="page-heading compact-heading"><div><p class="eyebrow">PERSONAL ESTIMATE</p><h1>Calorie <em>calculator</em></h1><p class="page-subtitle">A useful starting point for maintenance, cutting, or gaining.</p></div></div>
+            <div class="calculator-layout">
+              <form class="calculator-form card" id="calculator-form">
+                <div class="form-heading"><span class="form-step">01</span><div><h2>Your details</h2><p>Used to estimate resting energy and daily needs.</p></div></div>
+                <label class="input-label" for="calc-sex">Equation reference</label>
+                <select id="calc-sex" class="form-control"><option value="female">Female equation (−161)</option><option value="male">Male equation (+5)</option></select>
+                <div class="form-pair">
+                  <label class="input-label" for="calc-age">Age <span>years</span><input id="calc-age" class="form-control" type="number" min="18" max="100" inputmode="numeric" placeholder="e.g. 28" required /></label>
+                  <label class="input-label" for="calc-weight">Weight <span>kg</span><input id="calc-weight" class="form-control" type="number" min="30" max="300" step="0.1" inputmode="decimal" placeholder="e.g. 68" required /></label>
+                </div>
+                <label class="input-label" for="calc-height">Height <span>cm</span><input id="calc-height" class="form-control" type="number" min="120" max="230" step="0.1" inputmode="decimal" placeholder="e.g. 172" required /></label>
+                <label class="input-label" for="calc-activity">Usual activity level</label>
+                <select id="calc-activity" class="form-control">
+                  <option value="1.2">Mostly sitting · little planned exercise (×1.20)</option>
+                  <option value="1.375">Light activity · 1–3 days/week (×1.375)</option>
+                  <option value="1.55" selected>Moderate activity · 3–5 days/week (×1.55)</option>
+                  <option value="1.725">Very active · 6–7 days/week (×1.725)</option>
+                  <option value="1.9">Hard training or physical job (×1.90)</option>
+                </select>
+                <div class="form-pair macro-input-pair">
+                  <label class="input-label" for="calc-protein">Protein target <span>g/kg</span><input id="calc-protein" class="form-control" type="number" min="0.8" max="2.8" step="0.1" value="1.6" inputmode="decimal" /></label>
+                  <label class="input-label" for="calc-fat">Fat target <span>g/kg</span><input id="calc-fat" class="form-control" type="number" min="0.4" max="1.5" step="0.1" value="0.8" inputmode="decimal" /></label>
+                </div>
+                <button class="primary-button full-button" type="submit">Calculate my targets <span>→</span></button>
+                <p class="form-disclaimer">For adults 18+. This equation is an estimate, not a measurement. Pregnancy, breastfeeding, some health conditions, and individual metabolism can change calorie needs.</p>
+              </form>
+              <div class="calculator-results">
+                <div class="result-summary card">
+                  <div><p class="eyebrow">YOUR ESTIMATES</p><h2>Daily energy</h2></div>
+                  <div class="resting-row"><span>Estimated resting burn</span><strong id="result-rmr">— <small>kcal</small></strong></div>
+                  <div class="maintenance-row"><div><span>Maintenance estimate</span><small>Approx. energy to maintain weight</small></div><strong id="result-maintenance">— <small>kcal</small></strong></div>
+                  <div class="result-mini-grid"><div><span>BMI reference</span><strong id="result-bmi">—</strong></div><div><span>Activity factor</span><strong id="result-factor">—</strong></div></div>
+                </div>
+                <div class="section-title-row plan-title"><div><p class="eyebrow">CALORIE & MACRO OPTIONS</p><h2>Daily target ideas</h2></div><span class="muted-caption">Calories · protein · carbs · fat</span></div>
+                <div class="target-grid" id="target-grid"><div class="calculator-empty"><span>✧</span><strong>Your plan will appear here</strong><p>Enter your details to compare maintenance, cut, and bulk targets.</p></div></div>
+                <p class="formula-note">Targets use Mifflin–St Jeor resting-energy estimates, an activity multiplier, and the protein/fat settings above. Results can differ from your actual needs; use weight trends over time to adjust. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noreferrer">About the equation ↗</a></p>
               </div>
             </div>
-            <div class="diary-list" id="diary-list"></div>
-            <div class="empty-state" id="empty-state">
-              <span class="empty-art" aria-hidden="true">☼</span>
-              <strong>Your day starts here</strong>
-              <p>Scan a meal or add one manually. Your diary stays in this browser.</p>
-            </div>
-            <div class="diary-bottom"><span id="meal-count">0 meals logged</span><button class="subtle-button" id="clear-day" type="button" hidden>Clear today's log</button></div>
           </section>
-        </div>
-        <footer class="footer"><span>Made for your everyday, not perfection.</span><button class="footer-link" id="privacy-open" type="button">Privacy & data</button></footer>
-      </main>
+
+          <section class="view" id="progress-view" data-view="progress">
+            <div class="page-heading compact-heading"><div><p class="eyebrow">YOUR LAST SEVEN DAYS</p><h1>Progress, <em>at your pace.</em></h1><p class="page-subtitle">A clear view of your food log and weight check-ins.</p></div></div>
+            <div class="week-stat-grid">
+              <article class="week-stat-card week-total-card"><small>CALORIES THIS WEEK</small><strong><b id="week-calories-total">0</b><i>kcal</i></strong><span id="week-tracked-days">No meals logged yet</span></article>
+              <article class="week-stat-card"><small>AVG CALORIES</small><strong><b id="week-average-calories">0</b><i>kcal</i></strong><span>per logged day</span></article>
+              <article class="week-stat-card"><small>AVG PROTEIN</small><strong><b id="week-average-protein">0</b><i>g</i></strong><span>per logged day</span></article>
+              <article class="week-stat-card"><small>AVG CARBS</small><strong><b id="week-average-carbs">0</b><i>g</i></strong><span>per logged day</span></article>
+              <article class="week-stat-card"><small>AVG FAT</small><strong><b id="week-average-fat">0</b><i>g</i></strong><span>per logged day</span></article>
+            </div>
+            <section class="progress-section card">
+              <div class="progress-section-heading"><div><p class="eyebrow">CALORIES BY DAY</p><h2>Your intake</h2></div><span class="muted-caption">Last 7 days · includes today</span></div>
+              <div class="week-chart" id="week-chart" aria-label="Calories per day for the last seven days"></div>
+              <div class="week-detail-list" id="week-detail-list"></div>
+            </section>
+            <section class="weight-section card">
+              <div class="progress-section-heading"><div><p class="eyebrow">BODY WEIGHT</p><h2>Regular check-ins</h2></div><div class="weight-latest"><small>LATEST</small><strong id="latest-weight">—</strong><span id="weight-change">Log a check-in to begin</span></div></div>
+              <form class="weight-form" id="weight-form">
+                <label class="input-label" for="weight-date">Date<input class="form-control" id="weight-date" type="date" required /></label>
+                <label class="input-label" for="weight-value">Weight <span>kg</span><input class="form-control" id="weight-value" type="number" min="20" max="350" step="0.1" inputmode="decimal" placeholder="e.g. 68.5" required /></label>
+                <label class="input-label weight-note" for="weight-note">Note <span>optional</span><input class="form-control" id="weight-note" type="text" maxlength="100" placeholder="e.g. morning, before breakfast" /></label>
+                <button class="primary-button weight-save" type="submit">Save check-in</button>
+              </form>
+              <div class="weight-chart-wrap"><div class="weight-chart-label"><span>RECENT TREND</span><small>Each point is a saved check-in</small></div><div id="weight-chart" class="weight-chart"></div></div>
+              <div class="weight-history" id="weight-history"></div>
+              <div class="weight-empty" id="weight-empty"><span>◌</span><strong>Your weight trend will appear here</strong><p>Log a check-in whenever it works for you. Your records stay on this device.</p></div>
+            </section>
+            <p class="progress-note">Daily food totals are shown for days you logged food. Weight changes are normal; weigh-in trends are more useful than a single reading.</p>
+          </section>
+
+          <section class="view" id="meal-view" data-view="meal">
+            <div class="page-heading meal-page-heading">
+              <div><p class="eyebrow" id="meal-date-label">TODAY’S FOOD LOG</p><h1 id="meal-page-title">Breakfast</h1><p class="page-subtitle" id="meal-page-subtitle">A fresh start to your day.</p></div>
+              <div class="meal-total-badge"><small>THIS MEAL</small><strong><b id="meal-calories">0</b><i>kcal</i></strong></div>
+            </div>
+            <div class="meal-macro-cards">
+              <div class="small-macro-card"><span class="macro-indicator protein"></span><div><small>PROTEIN</small><strong><b id="meal-protein">0</b> g</strong></div></div>
+              <div class="small-macro-card"><span class="macro-indicator carbs"></span><div><small>CARBS</small><strong><b id="meal-carbs">0</b> g</strong></div></div>
+              <div class="small-macro-card"><span class="macro-indicator fat"></span><div><small>FAT</small><strong><b id="meal-fat">0</b> g</strong></div></div>
+            </div>
+            <section class="meal-entry-panel card">
+              <div class="entry-panel-heading"><div><p class="eyebrow">ADD TO <span id="entry-meal-label">BREAKFAST</span></p><h2>What did you have?</h2></div><div class="entry-tabs" role="tablist" aria-label="Add food method"><button class="entry-tab active" type="button" data-mode="scan">✦ Scan photo</button><button class="entry-tab" type="button" data-mode="type">⌕ Type food</button></div></div>
+              <div class="entry-pane active" id="scan-pane">
+                <input id="photo-input" type="file" accept="image/*" capture="environment" hidden />
+                <div class="scan-drop" id="drop-zone" tabindex="0" role="button" aria-label="Choose a meal photo">
+                  <div class="scan-preview" id="photo-preview" hidden></div>
+                  <div class="scan-placeholder" id="drop-content"><span class="scan-art">◉<i>✦</i></span><div><strong>Take or choose a photo</strong><small>Gemini will identify foods and estimate the nutrition.</small></div><button class="secondary-button" id="choose-photo" type="button">Choose photo <span>↗</span></button></div>
+                  <button class="remove-photo" id="remove-photo" type="button" aria-label="Remove photo" hidden>×</button>
+                </div>
+                <div class="scan-bottom-row"><label class="input-label note-field" for="scan-note">Add details for a better estimate <input id="scan-note" class="form-control" type="text" maxlength="240" placeholder="e.g. 2 rotis, homemade dal, 1 tsp ghee" /></label><button class="primary-button scan-button" id="scan-button" type="button"><span>✦</span> Estimate meal</button></div>
+                <div class="inline-status" id="scan-status" role="status" aria-live="polite"></div>
+                <p class="fine-print">Photo values are estimates. Hidden oil and portion size can change the result—review before saving.</p>
+              </div>
+              <div class="entry-pane" id="type-pane">
+                <div class="typed-meal-box">
+                  <label class="input-label" for="typed-food">Describe what you ate <span>Gemini estimate</span><textarea id="typed-food" class="form-control typed-food-input" maxlength="500" placeholder="e.g. 2 eggs, 2 slices of toast with butter, and a small banana"></textarea></label>
+                  <div class="typed-meal-footer"><small>Uses the same Gemini free-tier quota as a photo scan.</small><button class="primary-button" id="estimate-text-button" type="button">Estimate typed meal <span>→</span></button></div>
+                  <div class="inline-status" id="text-status" role="status" aria-live="polite"></div>
+                </div>
+                <div class="manual-divider"><span>OR SEARCH A FOOD</span></div>
+                <div class="food-search-wrap"><span class="search-symbol">⌕</span><input id="food-search" class="form-control search-control" type="search" autocomplete="off" placeholder="Search foods, e.g. banana, cooked rice, roti" /><button id="clear-food-search" type="button" aria-label="Clear search">×</button></div>
+                <p class="food-search-hint">Reference nutrition is per 100 g. Pick a match, enter your portion, and adjust the values if needed.</p>
+                <div class="food-results" id="food-results"></div>
+                <div class="online-food-tools"><button class="secondary-button" id="usda-food-search" type="button">Search USDA food database</button><button class="secondary-button" id="online-food-search" type="button">Search packaged foods</button><span id="online-food-status" class="inline-status" role="status" aria-live="polite"></span></div>
+                <div class="food-results online-food-results" id="online-food-results"></div>
+                <p class="food-source-note">Generic foods: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>. Packaged foods: <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>. Data can be incomplete—check the package and edit before saving.</p>
+                <div class="manual-divider"><span>BARCODE OR PACKAGE LABEL</span></div>
+                <div class="barcode-tools"><label class="input-label" for="barcode-input">Barcode number<input id="barcode-input" class="form-control" type="text" inputmode="numeric" autocomplete="off" placeholder="Type barcode digits" /></label><button class="secondary-button" id="barcode-lookup" type="button">Look up</button><button class="secondary-button" id="barcode-camera-open" type="button">Scan barcode</button></div>
+                <div id="barcode-camera-panel" class="barcode-camera-panel" hidden><video id="barcode-video" playsinline muted></video><p id="barcode-camera-status" class="food-search-hint">Point the camera at the product barcode.</p><button id="barcode-camera-stop" class="quiet-button" type="button">Stop camera</button></div>
+                <div class="label-scan-tools"><input id="label-photo-input" type="file" accept="image/*" capture="environment" hidden /><button class="secondary-button" id="label-photo-choose" type="button">Photo nutrition label</button><span id="label-scan-status" class="inline-status" role="status" aria-live="polite"></span></div>
+                <button class="custom-food-link" id="custom-food-open" type="button">＋ Add a food with nutrition from its label</button>
+                <div class="selected-food-panel" id="selected-food-panel" hidden></div>
+              </div>
+            </section>
+            <div class="section-title-row meal-log-title"><div><p class="eyebrow">YOUR ENTRIES</p><h2 id="meal-log-heading">Breakfast log</h2></div><div class="meal-log-actions"><span class="muted-caption" id="meal-entry-count">0 items</span><button class="quiet-button" id="clear-meal" type="button" hidden>Clear</button></div></div>
+            <div class="entry-list card" id="meal-entry-list"></div>
+            <div class="meal-empty" id="meal-empty"><span>✳</span><strong>Nothing here yet</strong><p>Scan a plate or type a food to start this meal.</p></div>
+          </section>
+        </main>
+      </div>
+      <footer class="app-footer"><span>Meal Notes <i>·</i> Made for everyday progress</span><button id="privacy-open" type="button">Privacy & data</button></footer>
     </div>
 
     <dialog id="review-dialog" class="modal review-modal">
-      <form method="dialog" class="modal-top"><div><p class="eyebrow">CHECK THE ESTIMATE</p><h2>Looks about right?</h2></div><button class="icon-button" aria-label="Close">×</button></form>
-      <p class="modal-intro">Edit foods and portions before adding this meal to your diary.</p>
-      <label class="field-label" for="review-meal-name">Meal name</label>
-      <input id="review-meal-name" class="text-input" maxlength="80" />
+      <form method="dialog" class="modal-top"><div><p class="eyebrow">REVIEW ESTIMATE</p><h2>Check your meal</h2></div><button class="icon-button" aria-label="Close">×</button></form>
+      <p class="modal-intro">Adjust foods, portions, or numbers before adding this to <strong id="review-meal-type"></strong>.</p>
+      <label class="input-label" for="review-meal-name">Meal name<input id="review-meal-name" class="form-control" maxlength="80" /></label>
+      <p class="review-note" id="review-note" hidden></p>
       <div class="review-items" id="review-items"></div>
-      <button class="add-item-link" id="add-review-item" type="button">＋ Add a food item</button>
-      <div class="estimate-total"><span>Estimated total</span><strong><b id="review-calories">0</b> kcal</strong><div><span>Protein <b id="review-protein">0</b>g</span><span>Carbs <b id="review-carbs">0</b>g</span><span>Fat <b id="review-fat">0</b>g</span></div></div>
-      <div class="modal-actions"><button class="secondary-button" id="review-cancel" type="button">Cancel</button><button class="primary-button" id="save-scan" type="button">Add to diary</button></div>
+      <button class="add-item-link" id="add-review-item" type="button">＋ Add another food</button>
+      <div class="estimate-total"><span>Meal estimate</span><strong><b id="review-calories">0</b> kcal</strong><div><span>Protein <b id="review-protein">0</b>g</span><span>Carbs <b id="review-carbs">0</b>g</span><span>Fat <b id="review-fat">0</b>g</span></div></div>
+      <div class="modal-actions"><button class="secondary-button" id="review-cancel" type="button">Go back</button><button class="primary-button" id="save-scan" type="button">Add to meal</button></div>
     </dialog>
 
-    <dialog id="manual-dialog" class="modal">
-      <form method="dialog" class="modal-top"><div><p class="eyebrow">QUICK ENTRY</p><h2>Add a meal</h2></div><button class="icon-button" aria-label="Close">×</button></form>
-      <div class="form-grid">
-        <label class="field-label span-two">Meal name<input id="manual-name" class="text-input" placeholder="e.g. Oats with banana" maxlength="100" /></label>
-        <label class="field-label">Meal type<select id="manual-type" class="text-input"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
-        <label class="field-label">Calories (kcal)<input id="manual-calories" class="text-input" type="number" min="0" step="1" value="0" /></label>
-        <label class="field-label">Protein (g)<input id="manual-protein" class="text-input" type="number" min="0" step="0.1" value="0" /></label>
-        <label class="field-label">Carbs (g)<input id="manual-carbs" class="text-input" type="number" min="0" step="0.1" value="0" /></label>
-        <label class="field-label">Fat (g)<input id="manual-fat" class="text-input" type="number" min="0" step="0.1" value="0" /></label>
+    <dialog id="custom-food-dialog" class="modal">
+      <form method="dialog" class="modal-top"><div><p class="eyebrow">FROM THE PACKAGE OR RECIPE</p><h2>Add food details</h2></div><button class="icon-button" aria-label="Close">×</button></form>
+      <p class="modal-intro">Enter the values for the amount you ate. For packaged food, copy the label and serving size.</p>
+      <div class="custom-food-form">
+        <label class="input-label span-two" for="custom-name">Food name<input id="custom-name" class="form-control" maxlength="80" placeholder="e.g. Homemade tofu stir fry" /></label>
+        <label class="input-label" for="custom-portion">Amount / serving<input id="custom-portion" class="form-control" placeholder="1 bowl / 180 g" /></label>
+        <label class="input-label" for="custom-calories">Calories · kcal<input id="custom-calories" class="form-control" type="number" min="0" step="1" value="0" inputmode="decimal" /></label>
+        <label class="input-label" for="custom-protein">Protein · g<input id="custom-protein" class="form-control" type="number" min="0" step="0.1" value="0" inputmode="decimal" /></label>
+        <label class="input-label" for="custom-carbs">Carbs · g<input id="custom-carbs" class="form-control" type="number" min="0" step="0.1" value="0" inputmode="decimal" /></label>
+        <label class="input-label" for="custom-fat">Fat · g<input id="custom-fat" class="form-control" type="number" min="0" step="0.1" value="0" inputmode="decimal" /></label>
       </div>
-      <div class="modal-actions"><button class="secondary-button" id="manual-cancel" type="button">Cancel</button><button class="primary-button" id="manual-save" type="button">Add to diary</button></div>
+      <div class="modal-actions"><button class="secondary-button" id="custom-cancel" type="button">Cancel</button><button class="primary-button" id="custom-save" type="button">Add to meal</button></div>
     </dialog>
 
     <dialog id="settings-dialog" class="modal settings-modal">
       <form method="dialog" class="modal-top"><div><p class="eyebrow">YOUR DEVICE</p><h2>Settings</h2></div><button class="icon-button" aria-label="Close">×</button></form>
-      <p class="modal-intro">Add your own Gemini API key to enable meal photo estimates. The key is saved only in this browser.</p>
-      <label class="field-label" for="api-key-input">Gemini API key</label>
-      <div class="key-row"><input class="text-input" id="api-key-input" type="password" autocomplete="off" placeholder="Paste your key" /><button class="secondary-button" id="key-visibility" type="button">Show</button></div>
+      <p class="modal-intro">Add your own Gemini API key to enable photo estimates. The key is saved only in this browser.</p>
+      <label class="input-label" for="api-key-input">Gemini API key</label>
+      <div class="key-row"><input class="form-control" id="api-key-input" type="password" autocomplete="off" placeholder="Paste your key" /><button class="secondary-button" id="key-visibility" type="button">Show</button></div>
       <a class="help-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Get a free API key from Google AI Studio ↗</a>
-      <label class="field-label model-label" for="model-input">Gemini model <span>Default: gemini-3.5-flash-lite</span></label>
-      <input class="text-input" id="model-input" type="text" value="gemini-3.5-flash-lite" spellcheck="false" />
-      <label class="field-label goal-label" for="calorie-goal">Optional daily calorie goal</label>
-      <input class="text-input short-input" id="calorie-goal" type="number" min="0" step="50" placeholder="Not set" />
-      <div class="privacy-callout"><strong>Free tier means free quota, not unlimited service.</strong><span>Keep Google Cloud billing turned off for this project. When Google's free quota is reached, the scan will fail without upgrading.</span></div>
+      <label class="input-label model-label" for="model-input">Gemini model <span>Default: gemini-3.5-flash-lite</span></label>
+      <input class="form-control" id="model-input" type="text" value="gemini-3.5-flash-lite" spellcheck="false" />
+      <label class="input-label goal-label" for="calorie-goal">Optional daily calorie goal</label>
+      <input class="form-control short-input" id="calorie-goal" type="number" min="0" step="50" placeholder="Not set" />
+      <div class="privacy-callout"><strong>Free quota, not unlimited service.</strong><span>Keep Google Cloud billing turned off. When Google’s free quota is reached, scans pause; this app does not switch to paid usage.</span></div>
       <div class="modal-actions"><button class="secondary-button" id="settings-cancel" type="button">Cancel</button><button class="primary-button" id="settings-save" type="button">Save settings</button></div>
       <button class="danger-link" id="forget-key" type="button">Remove saved API key</button>
     </dialog>
 
     <dialog id="privacy-dialog" class="modal">
       <form method="dialog" class="modal-top"><div><p class="eyebrow">A NOTE ON YOUR DATA</p><h2>Private by default</h2></div><button class="icon-button" aria-label="Close">×</button></form>
-      <div class="privacy-copy"><p><strong>Your diary and settings</strong> are saved in this browser on this device. They are not uploaded to a Meal Notes account because there is no account or app server.</p><p><strong>When you scan:</strong> the selected photo and optional note are sent to Google Gemini for analysis. Google's free API tier may use submitted content to improve Google products. Don't scan anything you wouldn't want to send to Google.</p><p><strong>To remove your data:</strong> delete individual meals, clear today's diary, remove your key in Settings, or clear this site's browser storage.</p></div>
+      <div class="privacy-copy"><p><strong>Your diary and settings</strong> are saved in this browser on this device. They are not uploaded to a Meal Notes account because there is no account or app server.</p><p><strong>When you ask Gemini for an estimate:</strong> the selected meal or label photo or typed meal description, plus any note you add, is sent to Google. Google's free API tier may use submitted content to improve Google products. Don't send anything you wouldn't want to share with Google.</p><p><strong>When you search food:</strong> your search words or barcode are sent to USDA FoodData Central or Open Food Facts to find matching nutrition information. When you choose label photo scan, that image is sent to Google Gemini.</p><p><strong>To remove your data:</strong> delete individual entries, export a backup, remove your key in Settings, or clear this site's browser storage.</p></div>
       <div class="modal-actions"><button class="primary-button" id="privacy-close" type="button">Got it</button></div>
     </dialog>
 
@@ -153,3 +242,4 @@
     <script src="app.js" defer></script>
   </body>
 </html>
+
