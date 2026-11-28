@@ -397,7 +397,11 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
   .week-stat-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
-  .app-shell { padding: 0 16px; }
+  :root {
+    --safe-top: max(32px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+    --safe-bottom: max(48px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+  .app-shell { padding-inline: 16px; }
   .topbar { height: 65px; }
   .workspace { display: flex; flex-direction: column; gap: 15px; padding-top: 12px; }
   .tab-nav { position: sticky; z-index: 5; top: var(--safe-top); display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px; min-height: 0; min-width: 0; overflow: hidden; margin: 0 -16px; padding: 8px 16px; border-bottom: 1px solid #e8eae4; background: rgba(247,247,243,.96); }
@@ -513,3 +517,4 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
   .app-footer { font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto!important; transition: none!important; animation-duration: .01ms!important; } }
+
