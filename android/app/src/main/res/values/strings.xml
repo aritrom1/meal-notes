@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meal Notes</string>
+    <string name="title_activity_main">Meal Notes</string>
+    <string name="package_name">com.mealnotes.app</string>
+    <string name="custom_url_scheme">com.mealnotes.app</string>
+</resources>
