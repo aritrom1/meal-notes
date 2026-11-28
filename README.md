@@ -12,12 +12,27 @@ That local address works only on this computer. For phone installation, publish 
 
 ## Install on a phone
 
-The app is a Progressive Web App (PWA), not an App Store or Play Store binary. A free option is GitHub Pages. On GitHub Free, the repository and published page need to be public. The app has no login. Meal data and the API key stay in each user's browser and are not in the repository.
+### Android APK
 
-1. Create a **public** GitHub repository.
-2. Upload these files to the repository root: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `sw.js`, and `icon.svg`.
-3. Open the repository's **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose **main** and **/(root)**, then save. Leave **Custom domain** blank.
-4. Open the HTTPS Pages URL on your phone.
+The repository contains the Android app source and build setup. To build an APK on Windows, install Node.js 22 or newer, Java 21, and Android Studio with Android SDK Platform 36 and Build Tools 35. From the project folder, run:
+
+```powershell
+npm ci
+npm run android:build
+```
+
+The APK is created at `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to your phone (for example, over USB), open it from **Files/Downloads**, allow your file app to **Install unknown apps** when Android prompts, then tap **Install**. This is a personal debug build, not a Play Store release.
+
+The build script copies the current `index.html`, `styles.css`, `app.js`, manifest, icon, and service worker into the Android app before building.
+
+This APK stores its diary and Gemini key separately from the website/PWA. Enter the key again in the APK’s **Settings**; use **Export diary** on the website and **Import backup** in the APK if you want to move existing entries. Photo estimates and online food lookup need an internet connection.
+
+### Website/PWA
+
+The app is also a Progressive Web App (PWA). A free option is GitHub Pages. On GitHub Free, the repository and published page need to be public. The app has no login. Meal data and the API key stay in each user's browser and are not in the repository.
+
+1. In this repository, open **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose **main** and **/(root)**, then save. Leave **Custom domain** blank.
+2. Open the HTTPS Pages URL on your phone.
    - Android: use Chrome's **Install app** action or the browser menu's install option.
    - iPhone: use Safari **Share → Add to Home Screen** and choose **Open as Web App** if offered.
 
@@ -43,5 +58,4 @@ The calculator is an estimate for adults, not an exact measurement or medical pl
 
 ## Data and backups
 
-There is no cloud diary or sync between devices. The meal and weight history belongs to the browser and site address where you use the app. Export a JSON backup from **Today** before clearing browser data or moving devices; use **Import backup** to restore it. Meal photos are sent to Gemini only when you request a photo scan and are not saved in the meal log. Text estimates use the same Gemini API key and free-tier quota as photo estimates.
-
+There is no cloud diary or sync between devices. The meal and weight history belongs to the browser and site address where you use the app. The Android APK has separate local storage. Export a JSON backup from **Today** before clearing browser data or moving devices; use **Import backup** to restore it. Meal photos are sent to Gemini only when you request a photo scan and are not saved in the meal log. Text estimates use the same Gemini API key and free-tier quota as photo estimates.
