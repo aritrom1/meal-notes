@@ -1,3 +1,5 @@
+if (window.Capacitor?.isNativePlatform?.()) document.documentElement.classList.add('native-system-insets');
+
 const STORE = {
   meals: 'mealnotes.meals.v1',
   key: 'mealnotes.geminiKey.v1',
