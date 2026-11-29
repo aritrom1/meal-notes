@@ -398,8 +398,8 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
 }
 @media (max-width: 760px) {
   :root {
-    --safe-top: max(32px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
-    --safe-bottom: max(48px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    --safe-top: max(40px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+    --safe-bottom: max(64px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   }
   .app-shell { padding-inline: 16px; }
   .topbar { height: 65px; }
