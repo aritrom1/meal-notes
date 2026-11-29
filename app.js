@@ -428,7 +428,7 @@ function calculateTargets(showToast=true) {
   });
   const savedTargets=readJson(STORE.dailyTargets,null);
   const previousGoal=num(localStorage.getItem(STORE.goal));
-  const activePlan=calculatedPlans.find(plan=>plan.name===savedTargets?.plan)||(!savedTargets&&previousGoal?calculatedPlans.find(plan=>plan.kcal===previousGoal):null)||(!savedTargets&&!previousGoal?calculatedPlans[0]:null);
+  const activePlan=calculatedPlans.find(plan=>plan.name===savedTargets?.plan)||(!savedTargets&&previousGoal?calculatedPlans.find(plan=>plan.kcal===previousGoal):null)||(!savedTargets?calculatedPlans[0]:null);
   if(activePlan){
     const updated={plan:activePlan.name,calories:activePlan.kcal,protein:activePlan.protein,carbs:activePlan.carbs,fat:activePlan.fat};
     localStorage.setItem(STORE.dailyTargets,JSON.stringify(updated));localStorage.setItem(STORE.goal,String(activePlan.kcal));
