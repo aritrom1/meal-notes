@@ -1,4 +1,4 @@
-const CACHE_NAME='meal-notes-static-v11';
+const CACHE_NAME='meal-notes-static-v12';
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_NAME);
