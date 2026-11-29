@@ -206,7 +206,15 @@ function renderProgress() {
     const metric=(label,value,unit='g')=>`<span class="week-detail-metric">${label}<b>${round(value)}${unit}</b></span>`;
     const mealTypes=['Breakfast','Lunch','Snack','Dinner'];
     const mealBreakdown=mealTypes.map(type=>`<span>${type==='Snack'?'Snack':type[0]} <b>${round(totalsFor(day.entries.filter(entry=>entry.type===type)).calories)}</b></span>`).join('');
-    return `<div class="week-detail-row"><div class="week-detail-day"><strong>${dateLabel}${day.key===todayKey()?' · Today':''}</strong><small>${day.entries.length?`${day.entries.length} food ${day.entries.length===1?'entry':'entries'}`:'No meals logged'}</small></div>${metric('kcal',day.totals.calories,'')}${metric('Protein',day.totals.protein)}${metric('Carbs',day.totals.carbs)}${metric('Fat',day.totals.fat)}<div class="week-meal-line">${mealBreakdown}</div></div>`;
+    const foodCount=day.entries.reduce((count,entry)=>count+(Array.isArray(entry.items)&&entry.items.length?entry.items.length:1),0);
+    const foodGroups=mealTypes.map(type=>{
+      const entries=day.entries.filter(entry=>entry.type===type);
+      const foods=entries.flatMap(entry=>Array.isArray(entry.items)&&entry.items.length?entry.items.map(item=>({name:item.name,portion:item.portion,nutrition:{calories:item.calories,protein:item.protein_g??item.protein,carbs:item.carbs_g??item.carbs,fat:item.fat_g??item.fat}})):[{name:entry.name||'Food',portion:entry.portion,nutrition:entryTotals(entry)}]);
+      const rows=foods.map(food=>`<li class="week-food-entry"><span><strong>${escapeHTML(food.name||'Food')}</strong>${food.portion?`<small>${escapeHTML(food.portion)}</small>`:''}</span><small>${round(num(food.nutrition.calories))} kcal · P ${round(num(food.nutrition.protein))} · C ${round(num(food.nutrition.carbs))} · F ${round(num(food.nutrition.fat))} g</small></li>`).join('');
+      return `<section class="week-food-group"><h3>${type==='Snack'?'Snacks':type}</h3>${rows?`<ul>${rows}</ul>`:'<p>No foods logged</p>'}</section>`;
+    }).join('');
+    const foodLog=`<details class="week-meal-details"><summary>View meal log · ${foodCount} ${foodCount===1?'food':'foods'}</summary><div class="week-food-groups">${foodGroups}</div></details>`;
+    return `<div class="week-detail-row"><div class="week-detail-day"><strong>${dateLabel}${day.key===todayKey()?' · Today':''}</strong><small>${day.entries.length?`${day.entries.length} food ${day.entries.length===1?'entry':'entries'}`:'No meals logged'}</small></div>${metric('kcal',day.totals.calories,'')}${metric('Protein',day.totals.protein)}${metric('Carbs',day.totals.carbs)}${metric('Fat',day.totals.fat)}<div class="week-meal-line">${mealBreakdown}</div>${foodLog}</div>`;
   }).join('');
   renderWeightProgress();
 }
