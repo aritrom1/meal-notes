@@ -401,8 +401,10 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
     --safe-top: max(40px, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
     --safe-bottom: max(64px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   }
-  :root.native-system-insets { --safe-top: 0px; --safe-bottom: 0px; --safe-left: 0px; --safe-right: 0px; }
-  .toast { bottom: calc(12px + var(--safe-bottom)); }
+  html::before, html::after { position: fixed; z-index: 2147483647; right: 0; left: 0; display: block; background: var(--canvas); content: ""; pointer-events: none; }
+  html::before { top: 0; height: var(--safe-top); }
+  html::after { bottom: 0; height: var(--safe-bottom); }
+  .toast { z-index: 2147483647; bottom: calc(12px + var(--safe-bottom)); }
   .app-shell { padding-inline: 16px; }
   .topbar { height: 65px; }
   .workspace { display: flex; flex-direction: column; gap: 15px; padding-top: 12px; }
