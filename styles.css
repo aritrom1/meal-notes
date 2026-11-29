@@ -206,6 +206,18 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
 .week-meal-line { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 5px; margin-top: -3px; }
 .week-meal-line span { padding: 3px 6px; border-radius: 10px; background: #f5f6f2; color: #8c978e; font-size: 7px; }
 .week-meal-line b { color: #5f7164; font-weight: 620; }
+.week-meal-details { grid-column: 1/-1; padding-top: 8px; border-top: 1px solid #f0f1ed; }
+.week-meal-details summary { color: #587463; font-size: 9px; font-weight: 620; cursor: pointer; }
+.week-food-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 9px; }
+.week-food-group { min-width: 0; padding: 9px; border-radius: 9px; background: #f7f8f5; }
+.week-food-group h3 { margin: 0 0 6px; color: #53685a; font-size: 9px; }
+.week-food-group ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.week-food-group>p { margin: 0; color: #a0a7a0; font-size: 8px; }
+.week-food-entry { display: flex; justify-content: space-between; gap: 8px; padding-top: 5px; border-top: 1px solid #e9ede6; }
+.week-food-entry>span { min-width: 0; }
+.week-food-entry strong { display: block; overflow-wrap: anywhere; color: #5a665d; font-size: 8px; }
+.week-food-entry small { display: block; margin-top: 2px; color: #919c93; font-size: 7px; line-height: 1.4; text-align: right; }
+.week-food-entry>span small { text-align: left; }
 .weight-section { margin-top: 13px; }
 .weight-latest { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 2px 8px; text-align: right; }
 .weight-latest small { grid-column: 1/-1; color: #9aa29b; font-size: 7px; font-weight: 700; letter-spacing: 1px; }
@@ -504,6 +516,7 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
   .week-detail-metric b { font-size: 8px; }
   .week-meal-line { gap: 4px; }
   .week-meal-line span { padding: 3px 5px; font-size: 7px; }
+  .week-food-groups { grid-template-columns: 1fr; }
   .weight-form { gap: 7px; padding: 9px; }
   .weight-chart-label { font-size: 7px; }
   .weight-chart-label small { font-size: 7px; }
