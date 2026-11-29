@@ -1,4 +1,4 @@
-if (window.Capacitor?.isNativePlatform?.()) document.documentElement.classList.add('native-system-insets');
+if(location.protocol==='https:'&&location.hostname==='localhost')document.documentElement.classList.add('native-system-insets');
 
 const STORE = {
   meals: 'mealnotes.meals.v1',
