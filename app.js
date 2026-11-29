@@ -437,11 +437,11 @@ function calculateTargets(showToast=true) {
   }
   byId('target-grid').innerHTML=calculatedPlans.map(plan=>{
     const active=plan.name===(readJson(STORE.dailyTargets,{})||{}).plan;
-    return `<article class="target-card ${plan.className||''} ${active?'selected-target':''}"><div class="target-card-header"><span>${plan.name}</span><span>${active?'Saved for Today':plan.label}</span></div><div class="target-calories">${plan.kcal.toLocaleString()}<small>kcal / day</small></div><div class="target-macros"><span>Protein<b>${plan.protein} g</b></span><span>Carbs<b>${plan.carbs} g</b></span><span>Fat<b>${plan.fat} g</b></span></div><button class="quiet-button use-target" type="button" data-plan="${escapeHTML(plan.name)}" data-calories="${plan.kcal}" data-protein="${plan.protein}" data-carbs="${plan.carbs}" data-fat="${plan.fat}">${active?'Update Today’s targets':'Use these targets for Today'} ↗</button></article>`;
+    return `<article class="target-card ${plan.className||''} ${active?'selected-target':''}"><div class="target-card-header"><span>${plan.name}</span><span>${active?'Your active plan':plan.label}</span></div><div class="target-calories">${plan.kcal.toLocaleString()}<small>kcal / day</small></div><div class="target-macros"><span>Protein<b>${plan.protein} g</b></span><span>Carbs<b>${plan.carbs} g</b></span><span>Fat<b>${plan.fat} g</b></span></div><button class="quiet-button use-target" type="button" data-plan="${escapeHTML(plan.name)}" data-calories="${plan.kcal}" data-protein="${plan.protein}" data-carbs="${plan.carbs}" data-fat="${plan.fat}">${active?'Update my targets':'Set as my plan'} ↗</button></article>`;
   }).join('');
   byId('target-grid').querySelectorAll('[data-plan]').forEach(button=>button.addEventListener('click',()=>{
     const target={plan:button.dataset.plan,calories:num(button.dataset.calories),protein:num(button.dataset.protein),carbs:num(button.dataset.carbs),fat:num(button.dataset.fat)};
-    localStorage.setItem(STORE.dailyTargets,JSON.stringify(target));localStorage.setItem(STORE.goal,String(target.calories));renderOverview();calculateTargets(false);toast(`${target.plan} calorie and macro targets saved for Today.`);
+    localStorage.setItem(STORE.dailyTargets,JSON.stringify(target));localStorage.setItem(STORE.goal,String(target.calories));renderOverview();calculateTargets(false);toast(`${target.plan} saved as your ongoing target.`);
   }));
   localStorage.setItem(STORE.profile,JSON.stringify({age,weight,height,sex,activity:factor,protein:proteinPerKg,fat:fatPerKg}));
   renderOverview();
