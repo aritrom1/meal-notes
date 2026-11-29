@@ -1,5 +1,15 @@
 # Meal Notes
 
+![Android debug APK build](https://github.com/aritrom1/meal-notes/actions/workflows/android-build.yml/badge.svg?branch=main)
+
+A personal, installable meal journal. It has no app account, subscription, or app server. Daily meals, weight records, calculator settings, and the Gemini API key are saved in the browser on the device you use.
+
+## Build status
+
+GitHub Actions builds the Android debug APK for pull requests and updates to `main`. Download the `meal-notes-android-debug` artifact from a successful workflow run; artifacts are retained for 14 days. This is an unsigned personal-use debug build, not a Play Store release.
+
+## Start on this computer
+
 A personal, installable meal journal. It has no app account, subscription, or app server. Daily meals, weight records, calculator settings, and the Gemini API key are saved in the browser on the device you use.
 
 ## Start on this computer
@@ -45,7 +55,7 @@ In the app, open **Settings → Get a free API key**, create a key in Google AI 
 ## Using the tabs
 
 - **Today** shows calories eaten against the selected calorie target (for example, 1,500 / 2,000 kcal), plus protein, carbs, and fat against their saved gram targets. Choose a plan in the calculator to save all four daily targets. Use **Update weight** to log a check-in; your latest saved weight also updates the calculator profile and refreshes a saved plan.
-- **Progress** summarizes the last 7 calendar days, including calorie totals, per-logged-day averages, macro totals by day, and meal-by-meal calories. It also stores dated weight check-ins and shows a recent weight trend.
+- **Progress** summarizes the last 7 calendar days, including calorie totals, per-logged-day averages, macro totals by day, and meal-by-meal calories. Expand **View meal log** under any day to see foods grouped by Breakfast, Lunch, Snacks, and Dinner, with portions and calories/protein/carbs/fat. It also stores dated weight check-ins and shows a recent weight trend.
 - **Calorie calculator** takes age, equation reference, height, weight, activity, and protein/fat targets. It estimates resting energy with Mifflin–St Jeor, estimates maintenance using an activity multiplier, and compares maintenance, 10%/20% deficits, and 5%/10% surpluses. Protein and fat use your selected grams-per-kilogram settings; carbs fill the remaining calorie target. BMI is shown as a reference only. Calculator inputs and your chosen calorie/macro plan are saved on this device. Recalculate anytime by updating the calculator fields; saving a new latest weight check-in also refreshes the chosen plan.
 - **Breakfast, Lunch, Snacks, Dinner** each have separate logs and totals. Use **Scan photo** for a Gemini estimate, then review it before saving. Under **Type food**, describe a meal in your own words for a Gemini estimate, search the small local reference list and enter a portion in grams, or enter values from a package/recipe label.
 - Under **Type food**, search USDA FoodData Central for generic and branded foods, or search Open Food Facts for packaged products. The online databases send the search words or barcode to those services and need an internet connection. Open Food Facts is community-contributed and some products have missing or old facts; USDA's built-in demo API key has lower request limits. These are broad food catalogs, not literally every recipe or product. Pick the closest match, then change its portion, calories, protein, carbs, and fat before saving. The barcode camera needs browser camera permission and a supported browser; typing barcode digits is the fallback.
