@@ -409,7 +409,7 @@ h2 { margin: 0; font-size: 19px; font-weight: 620; letter-spacing: -.5px; }
   .app-shell { padding-inline: 16px; }
   .topbar { height: 65px; }
   .workspace { display: flex; flex-direction: column; gap: 15px; padding-top: 12px; }
-  .tab-nav { position: sticky; z-index: 5; top: var(--safe-top); display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px; min-height: 0; min-width: 0; overflow: hidden; margin: 0 -16px; padding: 8px 16px; border-bottom: 1px solid #e8eae4; background: rgba(247,247,243,.96); }
+  .tab-nav { position: static; z-index: auto; top: auto; display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px; min-height: 0; min-width: 0; overflow: hidden; margin: 0 -16px; padding: 8px 16px; border-bottom: 1px solid #e8eae4; background: rgba(247,247,243,.96); }
   .nav-label, .nav-bottom { display: none; }
   .nav-tab:not(.meal-tab) { grid-column: span 4; }
   .nav-tab.meal-tab { grid-column: span 3; }
